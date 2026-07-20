@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+coverage/
+*.log
+
+# Local-only Codex workspaces and audit notes
+_active_d_project/
+.learnings/
+.ulpi/
