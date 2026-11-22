@@ -11,7 +11,7 @@ export const sourceIds = [
 ] as const
 
 export type SourceId = (typeof sourceIds)[number]
-export type PopularityMetric = 'Stars' | 'Likes' | 'Upvotes' | 'Points' | 'Votes' | 'Reactions'
+export type PopularityMetric = string
 
 export interface SourceDefinition {
   id: SourceId
@@ -19,6 +19,7 @@ export interface SourceDefinition {
   tier: '代码托管' | 'AI 开源' | '开发者社区'
   metric: PopularityMetric
   description: string
+  homepageUrl?: string
   tokenLabel?: string
   tokenEnv?: string
 }
@@ -31,7 +32,7 @@ export interface SearchResult {
   description: string | null
   stars: number
   metric: PopularityMetric
-  source: SourceId
+  source: string
   language: string | null
   topics: string[]
   updatedAt: string | null
@@ -47,16 +48,18 @@ export interface SearchOptions {
 }
 
 export interface SourceStatus {
-  source: SourceId
+  source: string
   status: 'success' | 'error'
   count: number
   error?: string
+  errorCode?: 'access_denied' | 'rate_limited' | 'request_failed' | 'timed_out' | 'stopped' | 'unavailable' | 'custom_source_failed'
   rateLimitReset?: string
 }
 
 export interface SearchPayload {
   query: string
-  sources: SourceId[]
+  sources: string[]
   limit: number
   tokens?: Partial<Record<SourceId, string>>
+  customSources?: import('../src/types.js').CustomSource[]
 }

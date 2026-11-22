@@ -260,8 +260,8 @@ export async function searchHuggingFace(options: SearchOptions): Promise<SearchR
 }
 
 export async function searchReddit(options: SearchOptions): Promise<SearchResult[]> {
-  const authenticated = Boolean(options.token)
-  const url = new URL(authenticated ? 'https://oauth.reddit.com/search' : 'https://www.reddit.com/search.json')
+  if (!options.token) throw new SourceRequestError('Reddit OAuth token required', 401)
+  const url = new URL('https://oauth.reddit.com/search')
   url.search = new URLSearchParams({
     q: options.query,
     sort: 'top',

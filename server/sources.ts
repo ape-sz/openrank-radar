@@ -4,6 +4,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'github',
     name: 'GitHub',
+    homepageUrl: 'https://github.com',
     tier: '代码托管',
     metric: 'Stars',
     description: '全球最大的公共代码托管社区，支持按仓库 Star 排序。',
@@ -13,6 +14,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'gitlab',
     name: 'GitLab',
+    homepageUrl: 'https://gitlab.com',
     tier: '代码托管',
     metric: 'Stars',
     description: 'GitLab.com 的公开项目索引，覆盖大量独立团队与自托管生态上游。',
@@ -22,6 +24,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'codeberg',
     name: 'Codeberg',
+    homepageUrl: 'https://codeberg.org',
     tier: '代码托管',
     metric: 'Stars',
     description: '由非营利组织运营、基于 Forgejo 的重要独立开源社区。',
@@ -31,6 +34,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'gitee',
     name: 'Gitee',
+    homepageUrl: 'https://gitee.com',
     tier: '代码托管',
     metric: 'Stars',
     description: '国内主要代码托管与开源协作社区，补充中文项目与本地生态。',
@@ -40,6 +44,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'huggingface',
     name: 'Hugging Face',
+    homepageUrl: 'https://huggingface.co',
     tier: 'AI 开源',
     metric: 'Likes',
     description: '模型、数据集与 Spaces 的头部 AI 开源社区，以 Likes 作为热度指标。',
@@ -49,6 +54,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'reddit',
     name: 'Reddit',
+    homepageUrl: 'https://www.reddit.com',
     tier: '开发者社区',
     metric: 'Upvotes',
     description: '跨 Subreddit 搜索高赞讨论与项目分享，链接回原始讨论串。',
@@ -58,6 +64,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'hackernews',
     name: 'Hacker News',
+    homepageUrl: 'https://news.ycombinator.com',
     tier: '开发者社区',
     metric: 'Points',
     description: '技术创业与开源项目的重要讨论社区，包含 Show HN 与项目发布。',
@@ -65,6 +72,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'stackoverflow',
     name: 'Stack Overflow',
+    homepageUrl: 'https://stackoverflow.com',
     tier: '开发者社区',
     metric: 'Votes',
     description: '按投票数检索高质量开发问答，补充项目使用经验与常见问题。',
@@ -74,6 +82,7 @@ export const sources: SourceDefinition[] = [
   {
     id: 'devto',
     name: 'DEV Community',
+    homepageUrl: 'https://dev.to',
     tier: '开发者社区',
     metric: 'Reactions',
     description: '按关键词标签检索热门开发文章、讨论和教程。',

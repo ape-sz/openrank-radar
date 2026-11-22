@@ -94,7 +94,7 @@ describe('repository adapters', () => {
   })
 
   it('normalizes Reddit top posts with native Upvotes', async () => {
-    const fetcher = vi.fn(async () => response({data: {children: [{data: {
+    const fetcher = vi.fn(async (_input: URL | RequestInfo) => response({data: {children: [{data: {
       id: 'abc',
       title: 'Open source radar',
       permalink: '/r/opensource/comments/abc/radar/',
@@ -104,9 +104,10 @@ describe('repository adapters', () => {
       created_utc: 1_700_000_000,
     }}]}}))
 
-    const results = await searchReddit({query: 'radar', limit: 10, fetcher: fetcher as typeof fetch})
+    const results = await searchReddit({query: 'radar', limit: 10, token: 'approved-token', fetcher: fetcher as typeof fetch})
     expect(results[0]).toMatchObject({source: 'reddit', stars: 91, metric: 'Upvotes'})
     expect(results[0]?.url).toContain('/r/opensource/comments/abc/')
+    expect(String(fetcher.mock.calls[0]?.[0])).toContain('oauth.reddit.com')
   })
 
   it('sorts Hacker News matches locally by Points', async () => {
